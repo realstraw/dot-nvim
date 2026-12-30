@@ -1,3 +1,10 @@
+-- Light/dark pair chosen by dot-files' `theme` script; falls back without it.
+-- Read on each switch, so a running Neovim picks up a new theme then.
+local function theme()
+  local ok, pair = pcall(dofile, vim.fn.expand("~/.config/theme/current/nvim.lua"))
+  return ok and pair or { dark = "nord", light = "iceberg" }
+end
+
 return {
   {
     "f-person/auto-dark-mode.nvim",
@@ -17,11 +24,11 @@ return {
       update_interval = 1000,
       set_dark_mode = function()
         vim.o.background = "dark"
-        vim.cmd.colorscheme("nord")
+        vim.cmd.colorscheme(theme().dark)
       end,
       set_light_mode = function()
         vim.o.background = "light"
-        vim.cmd.colorscheme("iceberg")
+        vim.cmd.colorscheme(theme().light)
       end,
     },
   },
